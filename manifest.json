@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Linx",
+  "version": "1.0.0",
+  "description": "Jump straight to a Linear issue from the address bar. Type \"lx\" then an issue ID like SHIP-234.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "omnibox": {
+    "keyword": "lx"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "permissions": ["storage"]
+}

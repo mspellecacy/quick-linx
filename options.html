@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quick Linx — Options</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #5e6ad2; /* Linear-ish purple */
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          sans-serif;
+        margin: 0;
+        padding: 24px;
+        min-width: 340px;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        margin: 0 0 20px;
+        opacity: 0.7;
+        font-size: 13px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        font-size: 14px;
+        border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+        border-radius: 8px;
+        background: transparent;
+        color: inherit;
+      }
+      input[type="text"]:focus {
+        outline: 2px solid var(--accent);
+        border-color: var(--accent);
+      }
+      .hint {
+        font-size: 12px;
+        opacity: 0.65;
+        margin: 8px 0 20px;
+      }
+      .hint code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      button {
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--accent);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button:hover {
+        filter: brightness(1.08);
+      }
+      #status {
+        font-size: 13px;
+        color: #2e9e5b;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      #status.show {
+        opacity: 1;
+      }
+      .preview {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+        font-size: 13px;
+        opacity: 0.8;
+      }
+      .preview code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quick Linx</h1>
+    <p class="sub">Jump to a Linear issue from the address bar.</p>
+
+    <label for="org">Linear organization slug</label>
+    <input id="org" type="text" placeholder="MyOrg" autocomplete="off" spellcheck="false" />
+    <p class="hint">
+      The part after <code>linear.app/</code> in your issue URLs:<br />
+      <code>https://linear.app/<b>&lt;slug&gt;</b>/issue/SHIP-234</code>
+    </p>
+
+    <div class="row">
+      <button id="save">Save</button>
+      <span id="status">Saved ✓</span>
+    </div>
+
+    <div class="preview">
+      In the address bar, type <code>lx</code> then space, then an issue ID:<br />
+      <code>lx SHIP-234</code> → <code id="example">https://linear.app/MyOrg/issue/SHIP-234</code>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
